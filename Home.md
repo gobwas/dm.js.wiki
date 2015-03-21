@@ -1,4 +1,4 @@
-# Wiki
+> **Warning!** this wiki is currently out of date. The main ideas is the same, but soon it can be changed.
 
 If you interested in theory you can check things about:
 + [the inversion of control](http://en.wikipedia.org/wiki/Inversion_of_control),
@@ -218,16 +218,3 @@ var config = {
 }
 
 ```
-
-
-
-## API
-
-### dm = DM(async: Async, loader: Loader, [config: Object])
-
-#### dm.get(id: string)
-#### dm.set(id: string)
-
-### Async(adaptee: mixed)
-
-### Loader(adaptee: mixed, [options: Object])
