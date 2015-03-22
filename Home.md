@@ -27,19 +27,21 @@ properties | `Object`  | optional  |               | `{ a: 1, b: "@c", d: [] }` 
 
 DM uses this symbols to identify parsing action:
 
-Pattern       | Mean
---------------|------
-@xxx          | Link to `xxx` named in config service
-@xxx:yyy      | Link to `xxx` service's `yyy` method
-@xxx:yyy[]    | Calling `xxx` service's `yyy` method with JSON stringified arguments list (`[]`)
-%xxx%         | Parameter `xxx` from configuration (type safe)
-#xxx#         | `xxx` resource loading
-#xxx!yyy#     | `yyy` resource loading and passing through `xxx` handler (where `xxx` must have `handle` method)
-#xxx:zzz!yyy# | `yyy` resource loading and passing through `xxx` service's `zzz` method as handler
-%{xxx}        | Live insertion parameter
-@{xxx}        | Live insertion service
-#{xxx}        | Live insertion resource
-@_@           | Link to DM instance 8-)
+Pattern                     | Returns
+----------------------------|--------
+@service                    | Link to the `service` from config
+@service:method             | Link to the `method` method of `service` (bound to service)
+@service:method[]           | Call result of `method` from `service` with JSON stringified arguments list (`[]`)
+%parameter%                 | Parameter `parameter` from the configuration (type safe)
+#/path/to/resource#         | Resource contents located by path `/path/to/resource`
+#service!./resource#        | Call result of `service` `handle` method with `./resource` contents as argument
+#service:method!./resource# | Call result of `service` `method` method with `./resource` contents as argument
+%{parameter}-text           | Template result with `parameter` value from configuration, and other wrapping user text
+@{service}-text             | Template result with stringified `service`
+@{service:method}-text      | Template result with stringified `service`'s `method`
+@{service:method[]}-text    | Template result with stringified `service`'s `method` call result
+#{./path/to/resource}-text  | Template result with resource contents located by path `/path/to/resource`
+@_@                         | Link to the DM instance 8-)
 
 > All live insertion patterns are use `toString` method calling on each value, if it is not a String.
 
