@@ -1,5 +1,3 @@
-> **Warning!** this wiki is currently out of date. The main ideas is the same, but soon it can be changed.
-
 If you interested in theory you can check things about:
 + [the inversion of control](http://en.wikipedia.org/wiki/Inversion_of_control),
 + [dependency injection](http://en.wikipedia.org/wiki/Dependency_injection),
@@ -22,6 +20,18 @@ factory    | `String`  | optional  |               | `"@my.custom.factory"`     
 arguments  | `Array`   | optional  |               | `[{ id: 1 }, "@service"]`  | List of arguments to be passed to constructor (like Function.apply method)
 calls      | `Array`   | optional  |               | `[["myCall", [1,2,"@b"]]]` | List of calls, where each item is Array with first item name of the method, and second - Array of arguments for method
 properties | `Object`  | optional  |               | `{ a: 1, b: "@c", d: [] }` | Hash of object properties, to be set on
+
+Below some details.
+
+#### Path
+
+For complex modules path could ends with [JSONPointer](https://tools.ietf.org/html/rfc6901) notation:
+
+```js
+{
+    path: "events#/EventEmitter" // dm will load 'events' module and then get the events.EventEmitter constructor
+}
+```
 
 ### Syntax
 
