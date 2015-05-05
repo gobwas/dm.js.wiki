@@ -16,7 +16,7 @@ Property   | Type      | Expected  | Default       | Example                    
 -----------|-----------|-----------|---------------|----------------------------|-------------
 path       | `String`  | necessary |               | `"/script/service.js"`     | Path to service constructor
 share      | `Boolean` | optional  | `true`        | `true`                     | Cache the instantiated object, or create new one every time when asked
-factory    | `String`  | optional  |               | `"@my.custom.factory"`     | Factory of object, that receives parsed object's definition and returns created object
+factory    | `String`  | optional  | `constructor` | `"@my.custom.factory"`     | Factory of object, that receives parsed object's definition and returns created object. Could be declared as service (with `@`), or link to the function. Also could be one of these strings `['constructor', 'function', 'proxy']`.
 arguments  | `Array`   | optional  |               | `[{ id: 1 }, "@service"]`  | List of arguments to be passed to constructor (like Function.apply method)
 calls      | `Array`   | optional  |               | `[["myCall", [1,2,"@b"]]]` | List of calls, where each item is Array with first item name of the method, and second - Array of arguments for method
 properties | `Object`  | optional  |               | `{ a: 1, b: "@c", d: [] }` | Hash of object properties, to be set on
